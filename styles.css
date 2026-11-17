@@ -1,0 +1,173 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #172033;
+  background: #f4f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.quiz-card {
+  width: min(100%, 38rem);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1rem 3rem rgb(23 32 51 / 10%);
+  transition: background-color 200ms ease;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.progress {
+  color: #4b5872;
+  font-size: 0.9rem;
+}
+
+.question {
+  min-height: 3rem;
+  margin: 1.5rem 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+button {
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #aeb8ca;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #7ba7ff;
+  outline-offset: 2px;
+}
+
+button {
+  margin-top: 0.25rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  background: #2457c5;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover {
+  background: #19449f;
+}
+
+.final-screen {
+  min-height: 8rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.final-screen[hidden],
+#question-screen[hidden] {
+  display: none;
+}
+
+.feedback-toast[hidden] {
+  display: none;
+}
+
+.feedback-toast-visible {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  z-index: 1;
+  width: min(calc(100% - 2rem), 32rem);
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: #b42318;
+  color: #fff;
+  box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 20%);
+  text-align: center;
+  font-weight: 600;
+  pointer-events: none;
+  animation: feedback-toast 5s ease both;
+}
+
+.shake {
+  animation: shake 350ms ease-in-out;
+}
+
+@keyframes feedback-toast {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -1rem);
+  }
+
+  6%,
+  94% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-0.5rem);
+  }
+
+  40%,
+  80% {
+    transform: translateX(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  #feedback-toast.feedback-toast-visible {
+    animation: none !important;
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

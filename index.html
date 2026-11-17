@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6fb">
+    <title>Revelaçāo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div
+      id="feedback-toast"
+      class="feedback-toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    ></div>
+
+    <main class="quiz-card" aria-labelledby="quiz-title">
+      <h1 id="quiz-title">Revelaçāo</h1>
+
+      <section id="question-screen" aria-labelledby="question-text">
+        <p id="progress" class="progress" aria-live="polite" aria-atomic="true"></p>
+        <p id="question-text" class="question"></p>
+
+        <form id="answer-form">
+          <label for="answer">Sua resposta</label>
+          <input
+            id="answer"
+            name="answer"
+            type="text"
+            autocomplete="off"
+            required
+          >
+          <button type="submit">Verificar se está certo</button>
+        </form>
+      </section>
+
+      <section id="final-screen" class="final-screen" hidden>
+        <p id="final-message" tabindex="-1"></p>
+      </section>
+    </main>
+  </body>
+</html>

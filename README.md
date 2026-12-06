@@ -9,7 +9,9 @@ fundo escolhido para a revelação.
 - As perguntas e respostas são carregadas de `config.js`.
 - As respostas não diferenciam maiúsculas de minúsculas nem acentos.
 - Ao errar, a tela treme e aparece uma mensagem no aviso do topo por cinco
-  segundos. Ao acertar, o quiz avança para a próxima pergunta.
+  segundos. Após três respostas incorretas na mesma pergunta, uma dica em
+  itálico mostra a resposta correta. Ao acertar, o quiz avança para a próxima
+  pergunta.
 - Depois da última pergunta cadastrada, a tela final mostra a mensagem
   configurada. O fundo da página usa a cor escolhida e o cartão da mensagem
   permanece branco.

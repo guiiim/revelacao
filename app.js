@@ -4,6 +4,7 @@
   const config = window.QUIZ_CONFIG;
   const questionScreen = document.querySelector("#question-screen");
   const questionText = document.querySelector("#question-text");
+  const answerHint = document.querySelector("#answer-hint");
   const progress = document.querySelector("#progress");
   const answerForm = document.querySelector("#answer-form");
   const answerInput = document.querySelector("#answer");
@@ -11,6 +12,7 @@
   const finalMessage = document.querySelector("#final-message");
   const feedbackToast = document.querySelector("#feedback-toast");
   let currentQuestionIndex = 0;
+  let incorrectAnswerCount = 0;
   let errorMessageIndex = 0;
   let feedbackToastTimeoutId;
 
@@ -54,8 +56,11 @@
 
   function showQuestion() {
     const question = config.questions[currentQuestionIndex];
+    incorrectAnswerCount = 0;
     errorMessageIndex = 0;
     questionText.textContent = question.text;
+    answerHint.hidden = true;
+    answerHint.textContent = "";
     progress.textContent = `Pergunta ${currentQuestionIndex + 1} de 35`;
     answerInput.value = "";
     answerInput.focus();
@@ -96,10 +101,16 @@
     );
 
     if (submittedAnswer !== expectedAnswer) {
+      incorrectAnswerCount += 1;
       const errorMessages =
         config.questions[currentQuestionIndex].errorMessages;
       showIncorrectAnswerFeedback(errorMessages[errorMessageIndex]);
       errorMessageIndex = (errorMessageIndex + 1) % errorMessages.length;
+      if (incorrectAnswerCount >= 3) {
+        answerHint.textContent =
+          `Tente escrever ${config.questions[currentQuestionIndex].answer}`;
+        answerHint.hidden = false;
+      }
       answerInput.focus();
       return;
     }

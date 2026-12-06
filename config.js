@@ -2,21 +2,24 @@
 window.QUIZ_CONFIG = {
   questions: [
     {
-      text: "Qual é a capital do Brasil?",
-      answer: "Brasília",
+      text: "3000 - 2999 + 1",
+      answer: "2",
       errorMessages: [
         "Não foi dessa vez, precisa estudar mais",
         "Ainda não. Tente lembrar o que você estudou."
       ]
     },
     {
-      text: "Quanto é 7 × 8?",
-      answer: "56",
-      errorMessages: ["Resposta incorreta. Tente outra vez."]
+      text: "Quem nāo deveria ser o presidente do Brasil nos próximos anos?",
+      answer: "Lula",
+      errorMessages: [
+        "Resposta incorreta. Tente outra vez.",
+        "Não desista! Você consegue."
+      ]
     },
     {
-      text: "Qual planeta é conhecido como Planeta Vermelho?",
-      answer: "Marte",
+      text: "O que é uma proparoxítona?",
+      answer: "Uma palavra que tem a acentuação na última sílaba.",
       errorMessages: [
         "Essa não é a resposta certa. Tente novamente.",
         "Pense em outra possibilidade e tente de novo."
@@ -24,7 +27,7 @@ window.QUIZ_CONFIG = {
     }
   ],
   finalScreen: {
-    text: "Alvinho terá um irm",
+    text: "Alvinho terá um irmāo :)",
     backgroundColor: "#90D5FF"
     //backgroundColor: "#FF97CF"
   }
